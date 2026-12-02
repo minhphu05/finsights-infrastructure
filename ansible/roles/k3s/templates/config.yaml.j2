@@ -2,6 +2,8 @@
 node-name: "{{ inventory_hostname }}"
 node-ip: "{{ tailscale_ip }}"
 flannel-iface: "tailscale0"
+# Pods must use systemd-resolved's real upstreams, not the 127.0.0.53 host stub.
+resolv-conf: "/run/systemd/resolve/resolv.conf"
 
 {% if (k3s_role | default('server')) == 'server' %}
 advertise-address: "{{ tailscale_ip }}"
