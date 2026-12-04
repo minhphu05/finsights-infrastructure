@@ -6,6 +6,9 @@ flannel-iface: "tailscale0"
 resolv-conf: "/run/systemd/resolve/resolv.conf"
 
 {% if (k3s_role | default('server')) == 'server' %}
+# Finsights uses ingress-nginx; avoid installing the K3s default Traefik controller.
+disable:
+  - traefik
 advertise-address: "{{ tailscale_ip }}"
 https-listen-port: {{ k3s_api_port }}
 write-kubeconfig-mode: "0600"
